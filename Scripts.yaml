@@ -1,0 +1,90 @@
+navigeer_naar_auto_Persoon1:
+  alias: Navigeer naar auto Persoon1
+  sequence:
+    - action: notify.Persoon1
+      data:
+        data:
+          ttl: 0
+          priority: high
+          clickAction: "noAction"
+          actions:
+            - action: URI
+              title: Open Google Maps
+              uri: >
+                https://www.google.com/maps/search/?api=1&query=
+                {{ state_attr('device_tracker.mazda_gps', 'latitude') }},
+                {{ state_attr('device_tracker.mazda_gps', 'longitude') }}
+        message: Klik om Google Maps te openen en te navigeren.
+        title: "🚗 Auto locatie Persoon1"
+  icon: mdi:car-search
+  mode: single
+
+
+navigeer_naar_auto_Persoon2:
+  alias: Navigeer naar auto Persoon2
+  sequence:
+    - action: notify.Persoon2
+      data:
+        data:
+          ttl: 0
+          priority: high
+          clickAction: "noAction"
+          actions:
+            - action: URI
+              title: Open Google Maps
+              uri: >
+                https://www.google.com/maps/search/?api=1&query=
+                {{ state_attr('device_tracker.mazda_gps', 'latitude') }},
+                {{ state_attr('device_tracker.mazda_gps', 'longitude') }}             
+        message: Klik om Google Maps te openen en te navigeren.
+        title: "🚗 Auto locatie Persoon2"
+  icon: mdi:car-search
+  mode: single
+
+
+# Als er op de button gedrukt wordt:
+stuur_locatie_auto_naar_Persoon1:
+  alias: Stuur locatie auto naar Persoon1
+  sequence:
+    - action: notify.Persoon1
+      data:
+        data:
+          ttl: 0
+          priority: high
+          clickAction: "noAction"
+          actions:
+            - action: URI
+              title: Open Google Maps
+              uri: >
+                https://www.google.com/maps/search/?api=1&query=
+                {{ state_attr('device_tracker.mazda_gps', 'latitude') }},
+                {{ state_attr('device_tracker.mazda_gps', 'longitude') }}
+        message: Klik om Google Maps te openen en te navigeren.
+        title: "🚗 Auto locatie Persoon1"
+  icon: mdi:car-search
+  mode: single
+
+stuur_locatie_auto_naar_Persoon2:
+  alias: Stuur locatie auto naar Persoon2
+  sequence:
+    - action: notify.Persoon2
+      data:
+        data:
+          ttl: 0
+          priority: high
+          clickAction: "noAction"
+          actions:
+            - action: URI
+              title: Open Google Maps
+              uri: >
+                https://www.google.com/maps/search/?api=1&query=
+                {{ state_attr('device_tracker.mazda_gps', 'latitude') }},
+                {{ state_attr('device_tracker.mazda_gps', 'longitude') }}             
+        message: Klik om Google Maps te openen en te navigeren.
+        title: "🚗 Auto locatie Persoon2"
+  icon: mdi:car-search
+  mode: single
+
+
+
+  

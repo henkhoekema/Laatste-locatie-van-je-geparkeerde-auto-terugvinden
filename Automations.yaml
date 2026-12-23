@@ -1,0 +1,126 @@
+  - id: 'laatst_geparkeerd'
+    alias: Laatst geparkeerd
+    initial_state: true
+    description: >-
+      Registreert GPS-locatie zodra Persoon1 of Persoon2 uitstapt,
+      maar alleen als echt niemand meer in de auto zit.
+    triggers:
+      # --------------------------------------------------------
+      # Persoon1
+      # --------------------------------------------------------
+      - trigger: state
+        entity_id: binary_sensor.telefoon_Persoon1_verbonden_met_auto_bluetooth
+        to: 'off'
+        for: "00:00:10"
+        id: Persoon1
+      # --------------------------------------------------------
+      # Persoon2
+      # --------------------------------------------------------
+      - trigger: state
+        entity_id: binary_sensor.telefoon_Persoon2_verbonden_met_auto_bluetooth
+        to: 'off'
+        for: "00:00:10"
+        id: Persoon2
+    conditions:
+      # --------------------------------------------------------
+      # Voorkomt reageren op startup/reload
+      # --------------------------------------------------------
+      - condition: template
+        value_template: >
+          {{ trigger.from_state is not none
+             and trigger.from_state.state not in ['unknown', 'unavailable']
+             and trigger.to_state is not none
+             and trigger.to_state.state not in ['unknown', 'unavailable'] }}
+      # --------------------------------------------------------
+      # Alleen doorgaan als echt niemand meer in de auto zit
+      # --------------------------------------------------------
+      - condition: or
+        conditions:
+          # Persoon1 stapt uit + Persoon2 zit niet meer in de auto
+          - condition: and
+            conditions:
+              - condition: trigger
+                id: Persoon1
+              - condition: state
+                entity_id: binary_sensor.telefoon_Persoon2_verbonden_met_auto_bluetooth
+                state: 'off'
+          # Persoon2 stapt uit + Persoon1 zit niet meer in de auto
+          - condition: and
+            conditions:
+              - condition: trigger
+                id: Persoon2
+              - condition: state
+                entity_id: binary_sensor.telefoon_Persoon1_verbonden_met_auto_bluetooth
+                state: 'off'
+    actions:
+      - choose:
+          # ====================================================
+          # Persoon1 STAPT UIT
+          # ====================================================
+          - conditions:
+              - condition: trigger
+                id: Persoon1
+              - condition: state
+                entity_id: input_boolean.car_gps
+                state: "on"
+            sequence:
+              # ------------------------------------------------
+              # GPS van Persoon1 opslaan
+              # ------------------------------------------------
+              - action: input_number.set_value
+                target:
+                  entity_id: input_number.car_lat
+                data:
+                  value: >
+                    {{ state_attr('device_tracker.sm_s721b', 'latitude') | float(0) }}
+              - action: input_number.set_value
+                target:
+                  entity_id: input_number.car_long
+                data:
+                  value: >
+                    {{ state_attr('device_tracker.sm_s721b', 'longitude') | float(0) }}
+              # ------------------------------------------------
+              # Navigatie starten
+              # ------------------------------------------------
+              - action: script.turn_on
+                target:
+                  entity_id: script.navigeer_naar_auto_Persoon1
+          # ====================================================
+          # Persoon2 STAPT UIT
+          # ====================================================
+          - conditions:
+              - condition: trigger
+                id: Persoon2
+              - condition: state
+                entity_id: input_boolean.car_gps
+                state: "on"
+            sequence:
+              # ------------------------------------------------
+              # Even wachten zodat de GPS van Persoon2
+              # correct beschikbaar is
+              # ------------------------------------------------
+              - delay: "00:01:00"
+              # ------------------------------------------------
+              # GPS van Persoon2 opslaan
+              # ------------------------------------------------
+              - action: input_number.set_value
+                target:
+                  entity_id: input_number.car_lat
+                data:
+                  value: >
+                    {{ state_attr('device_tracker.sm_s931b', 'latitude') | float(0) }}
+              - action: input_number.set_value
+                target:
+                  entity_id: input_number.car_long
+                data:
+                  value: >
+                    {{ state_attr('device_tracker.sm_s931b', 'longitude') | float(0) }}
+              # ------------------------------------------------
+              # Navigatie starten
+              # ------------------------------------------------
+              - action: script.turn_on
+                target:
+                  entity_id: script.navigeer_naar_auto_Persoon2
+    trace:
+      stored_traces: 10
+    mode: queued
