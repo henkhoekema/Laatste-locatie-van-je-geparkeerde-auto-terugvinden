@@ -123,7 +123,7 @@ Gebruik voor de `input_number.car_lat` de volgende instellingen:
 Gebruik voor de `input_number.car_long` de volgende instellingen:
 
 - Min value: -180
-- Max value: 100
+- Max value: 180
 - Display mode : input field
 - Stepsize : 0,000001
 
