@@ -1,0 +1,34 @@
+type: horizontal-stack
+cards:
+  - type: button
+    entity: input_boolean.car_gps
+    name: GPS-registratie
+    icon: mdi:map-marker
+    show_name: true
+    show_icon: true
+    show_state: true
+    tap_action:
+      action: toggle
+
+  - type: button
+    name: Stuur Persoon1 locatie
+    icon: mdi:car-search
+    show_name: true
+    show_icon: true
+    tap_action:
+      action: perform-action
+      perform_action: script.turn_on
+      data:
+        entity_id: script.stuur_locatie_auto_naar_Persoon1
+
+  - type: button
+    name: Stuur Persoon2 locatie
+    icon: mdi:car-search
+    show_name: true
+    show_icon: true
+    tap_action:
+      action: perform-action
+      perform_action: script.turn_on
+      data:
+        entity_id: script.stuur_locatie_auto_naar_Persoon2
+
